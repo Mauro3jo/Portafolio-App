@@ -26,6 +26,8 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm run typecheck
+      - name: Verify patched Metro/CLI and native XML fixtures
+        run: node scripts/verify-cli-xml.cjs
       - run: npm test -- --runInBand
       # Report all residual findings; block critical findings.
       - run: npm audit --audit-level=critical
